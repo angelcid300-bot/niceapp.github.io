@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario - NICE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .resumen-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 20px; }
+        .resumen-box { background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid #ddd; }
+        .resumen-box input { width: 90%; text-align: center; border: none; background: transparent; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Inventario NICE</h1>
+
+        <table class="tabla-nice">
+            <thead>
+                <tr><th>Catálogo</th><th>Código</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
+            </thead>
+            <tbody>
+                {% for item in inventario %}
+                <tr>
+                    <td>{{ item.catalogo }}</td><td>{{ item.codigo_pieza }}</td>
+                    <td>{{ item.categoria }}</td><td>{{ item.precio_catalogo }}</td><td>{{ item.stock }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="resumen-grid">
+            <div class="resumen-box"><label>Descuento:</label>
+                <select id="desc" onchange="calcular()">
+                    <option value="0.7828">25%</option><option value="0.7378">30%</option>
+                    <option value="0.6928">35%</option><option value="0.6478">40%</option>
+                    <option value="0.6028">45%</option>
+                </select>
+            </div>
+            <div class="resumen-box"><label>Total Piezas:</label><br><input type="text" id="total_piezas" value="{{ totales.stock or 0 }}" readonly></div>
+            <div class="resumen-box"><label>Total Catálogo:</label><br><input type="text" id="total_precio" value="{{ totales.precio or 0 }}" readonly></div>
+            <div class="resumen-box"><label>Inversión:</label><br><input type="text" id="inversion" readonly></div>
+            <div class="resumen-box"><label>Ganancia:</label><br><input type="text" id="ganancia" readonly></div>
+        </div>
+    </div>
+        <div class="botones-container">
+            <a href="{{ url_for('menu') }}" class="btn-secundario">REGRESAR</a>
+            <a href="{{ url_for('agregar_inventario') }}" class="btn-secundario">AGREGAR INVENTARIO</a>
+        </div>
+    <script>
+        function calcular() {
+            let factor = parseFloat(document.getElementById('desc').value);
+            // .value || 0 asegura que si es vacío o None, tome 0
+            let totalPrecio = parseFloat(document.getElementById('total_precio').value) || 0;
+            let inversion = totalPrecio * factor;
+            document.getElementById('inversion').value = inversion.toFixed(2);
+            document.getElementById('ganancia').value = (totalPrecio - inversion).toFixed(2);
+        }
+        window.onload = calcular;
+    </script>
+</body>
+</html>
+
+   

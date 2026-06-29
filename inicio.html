@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title> atreveTE NICE </title>
+    <style>
+        body { background: url('fondo-marmol.jpg'); display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Arial', sans-serif; }
+        .login-box { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: linear-gradient(to right, #a0c4ff, #7f9cf5); color: white; border: none; padding: 12px 20px; border-radius: 25px; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2> atreveTE NICE </h2>
+        <form action="/login" method="POST">
+            <!-- Ejemplo de cómo llamaremos a tus iconos en el futuro -->
+            
+            <input type="text" name="usuario" placeholder="Numero de empresario" required>
+            <input type="password" name="password" placeholder="********" required>
+            <button type="submit">ACCEDER</button>
+        </form>
+        <p><a href="#">¿Olvidaste tu contraseña?</a></p>
+    </div>
+</body>
+</html>

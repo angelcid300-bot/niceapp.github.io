@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Información de Cliente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_menu.css') }}?v=1.1">
+</head>
+<body>
+ 
+ <body>
+    <img src="{{ url_for('static', filename='logo1.jpg') }}" alt="Logo Nice" class="logo-fijo">
+    
+
+<div class="main-container">
+    <h2>Información del Cliente</h2>
+    <div class="info-box">
+        <strong>ID DE CLIENTE:</strong> {{ cliente.id }}<br>
+        <strong>NOMBRE:</strong> {{ cliente.nombre }}
+    </div>
+
+    <table class="tabla-nice">
+        <thead>
+            <tr>
+                <th>ID Venta</th><th>Cliente</th><th>Fecha</th><th>Piezas</th>
+                <th>Abonos</th><th>Total Abono</th><th>Saldo Pend.</th><th>Total</th><th>Estatus</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in ventas %}
+            <tr>
+                <td>{{ v.id }}</td>
+                <td>{{ cliente.nombre }}</td>
+                <td>{{ v.fecha }}</td>
+                <td>{{ v.piezas }}</td>
+                <td></td>
+                <td>${{ v.total_abonado }}</td>
+                <td>${{ v.total - v.total_abonado }}</td>
+                <td>${{ v.total }}</td>
+                <td>
+                    {% if v.total_abonado >= v.total %} ✅✅ {% else %} ✅ {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="botones-container">
+        <a href="/cobros_ventas" class="btn-secundario">REGRESAR</a>
+        <button class="btn-save">GUARDAR ABONO</button>
+        <button class="btn-save">NUEVA VENTA</button>
+    </div>
+</div>

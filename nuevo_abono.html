@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Abono - NICE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Estilos del contenedor profesional */
+        .form-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15); 
+            width: 100%; 
+            max-width: 500px; 
+            margin: 50px auto; 
+        }
+        .field { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        .btn-save { 
+            width: 100%; padding: 15px; background: #28a745; border: none; border-radius: 8px; 
+            color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; 
+        }
+        .btn-save:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2 style="text-align: center; color: #444;">Registrar Nuevo Abono</h2>
+        <form action="/nuevo_abono/{{ cliente_id }}/{{id_venta}}" method="POST">
+            <div class="field">
+                <label>ID DE VENTA:</label>
+                <input type="text" name="id_venta" value="{{id_venta}}"readonly style="background: #e9ecef;">
+            </div>
+            <div class="field">
+                <label>NUEVO ABONO ($):</label>
+                <input type="number" name="monto" step="0.01" placeholder="Ej. 500.00" required>
+            </div>
+            <button type="submit" class="btn-save">GUARDAR ABONO</button>
+        </form>
+    </div>
+</body>
+</html>

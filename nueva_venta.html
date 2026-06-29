@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Venta - NICE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Estilos específicos para un look profesional */
+        .form-card { background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); width: 100%; max-width: 500px; margin: 20px auto; }
+        .field { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        .btn-save { width: 100%; padding: 15px; background: #007bff; border: none; border-radius: 8px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+        .btn-save:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2 style="text-align: center; color: #444;">Nueva Venta</h2>
+        <form action="/nueva_venta/{{ cliente_id }}" method="POST">
+            <div class="field"><label>ID DE VENTA:</label><input type="text" value="Generado automáticamente" readonly style="background: #eee;"></div>
+            <div class="field"><label># de piezas:</label><input type="number" name="piezas" placeholder="Ej. 5" required></div>
+            <div class="field"><label>Código de piezas (separar con ,):</label><input type="text" name="codigos" placeholder="Ej. A1,A2,B3" required></div>
+            
+            <div class="field">
+                <label>Categoría:</label>
+                <select name="categoria">
+                    <option value="aretes">Aretes</option>
+                    <option value="collares">Collares</option>
+                    <option value="pulseras">Pulseras</option>
+                    <option value="anillo">Anillo</option>
+                    <option value="reloj">Reloj</option>
+                    <option value="accesorios">Accesorios</option>
+                    <option value="varios">Varios</option>
+                </select>
+            </div>
+            
+            <div class="field"><label>Precio catálogo:</label><input type="number" name="precio" step="0.01" placeholder="$0.00" required></div>
+            
+            <div class="field">
+                <label>Forma de pago:</label>
+                <select name="forma_pago">
+                    <option value="contado">Contado</option>
+                    <option value="credito">Crédito</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-save">GUARDAR VENTA</button>
+        </form>
+    </div>
+</body>
+</html>

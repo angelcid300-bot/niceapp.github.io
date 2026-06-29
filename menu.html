@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+        body { background: url('fondo-marmol.jpg'); font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .menu-box { background: white; padding: 30px; border-radius: 20px; width: 300px; text-align: center; }
+        .btn { display: block; background: linear-gradient(to right, #005c97, #363795); color: white; padding: 15px; margin: 10px 0; text-decoration: none; border-radius: 10px; font-weight: bold; }
+        .btn-admin { background: linear-gradient(to right, #d31027, #ea384d); }
+    </style>
+</head>
+<body>
+    <div class="menu-box">
+        <h2>Menú Principal</h2>
+        <a href="/clientes" class="btn">CLIENTES</a>
+        <a href="{{ url_for('cobros_ventas') }}" class="btn">COBROS Y VENTAS</a>
+        <a href="{{ url_for('inventario') }}" class="btn">INVENTARIO</a>
+        
+        
+        {% if es_maestro %}
+        <a href="/agregar_socio" class="btn btn-admin">AGREGAR SOCIO NUEVO</a>
+        {% endif %}
+        
+        <a href="/" class="btn" style="background:gray;">CERRAR SESION</a>
+    </div>
+</body>
+</html>

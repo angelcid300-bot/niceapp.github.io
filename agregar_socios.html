@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { 
+            background-image: url('{{ url_for("static", filename="images/fondo-marmol.jpg") }}'); 
+            background-size: cover;
+            display: flex; justify-content: center; align-items: center; height: 100vh; 
+            font-family: 'Segoe UI', sans-serif; margin: 0;
+        }
+        .form-box { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+            width: 350px; text-align: center; 
+        }
+        input { 
+            width: 85%; padding: 12px; margin: 10px 0; 
+            border: 1px solid #ddd; border-radius: 10px; 
+        }
+        button { 
+            background: linear-gradient(135deg, #a0c4ff 0%, #4a90e2 100%); 
+            color: white; border: none; padding: 15px; border-radius: 25px; 
+            width: 100%; cursor: pointer; font-weight: bold; margin-top: 10px;
+        }
+        h1 { color: #333; font-size: 24px; }
+        .back-link { display: block; margin-top: 15px; color: #4a90e2; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h1>Agregar Socio</h1>
+        <form action="/guardar_socio" method="POST">
+            <input type="text" name="nombre" placeholder="Nombre completo" required>
+            <input type="text" name="num" placeholder="Número de empresario" required>
+            <input type="password" name="pass" placeholder="Contraseña" required>
+            <button type="submit">GUARDAR</button>
+        </form>
+        <a href="/menu" class="back-link">Volver al menú</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+        body { background: url('{{ url_for("static", filename="images/fondo-marmol.jpg") }}'); font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .form-box { background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 400px; }
+        .field { display: flex; justify-content: space-between; margin: 10px 0; align-items: center; }
+        input { padding: 8px; border: 1px solid #ddd; border-radius: 5px; width: 60%; }
+        .buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold; }
+        .btn-save { background: #28a745; }
+        .btn-back { background: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Registro de Clientes</h2>
+        <form action="/guardar_cliente" method="POST">
+            <div class="field"><label>ID Cliente:</label><input type="text" value="{{ nuevo_id }}" readonly></div>
+            <div class="field"><label>Nombre:</label><input type="text" name="nombre" required></div>
+            <div class="field"><label>Teléfono:</label><input type="text" name="telefono"></div>
+            <div class="field"><label>Dirección:</label><input type="text" name="direccion"></div>
+            <div class="field"><label>Fecha Nac.:</label><input type="date" name="fecha"></div>
+            <div class="field"><label>Notas:</label><input type="text" name="notas"></div>
+            
+            <div class="buttons">
+                <a href="/menu" class="btn btn-back">REGRESAR</a>
+                <button type="submit" class="btn btn-save">GUARDAR CLIENTE</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

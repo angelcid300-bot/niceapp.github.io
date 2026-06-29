@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Información del Cliente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Información del Cliente</h1>
+        
+        <div class="info-box" style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+            <p><strong>ID DE CLIENTE:</strong> {{ cliente.id }}</p>
+            <p><strong>NOMBRE:</strong> {{ cliente.nombre }}</p>
+        </div>
+
+        <table class="tabla-nice">
+            <thead>
+                <tr>
+                    <th>ID Venta</th>
+                    <th>Fecha</th>
+                    <th>Piezas</th>
+                    <th>Total Pagado</th>
+                    <th>Total Abono</th>
+                    <th>Saldo Pendiente</th>
+                    <th>Estatus</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in ventas %}
+                <tr>
+                    <td>{{ v.id_venta }}</td>
+                    <td>{{ v.fecha }}</td>
+                    <td>{{ v.num_piezas }}</td>
+                    <td>{{ v.precio_total }}</td>
+                    <td>{{ v.total_abonos }}</td>
+                    <td>{{ v.saldo_pendiente }}</td>
+                    <td>
+                        {% if v.forma_pago == 'contado' %} ✅✅ {% else %} 💳 Crédito {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('nuevo_abono', cliente_id=cliente.id, id_venta=v.id_venta) }}" class="btn-primaria">
+                            GUARDAR ABONO
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align:center;">No hay ventas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="botones-container">
+            <a href="{{ url_for('cobros_ventas') }}" class="btn-secundario">REGRESAR</a>
+            <a href="{{ url_for('nueva_venta', cliente_id=cliente.id) }}" class="btn-secundario">NUEVA VENTA</a>
+        </div>
+    </div>
+</body>
+</html>

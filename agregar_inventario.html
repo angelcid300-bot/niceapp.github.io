@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Piezas - Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Estilos para ordenar el formulario */
+        .form-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            margin-bottom: 20px; 
+        }
+        .full-width { grid-column: span 2; }
+        .btn-container { 
+            display: flex; 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .btn-container a, .btn-container button { 
+            flex: 1; 
+            padding: 12px; 
+            text-align: center; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Agregar al Inventario</h1>
+        <form action="{{ url_for('agregar_inventario') }}" method="POST">
+            <div class="form-grid">
+                <div class="full-width">
+                    <label>Catálogo:</label>
+                    <input type="text" name="catalogo" required>
+                </div>
+                <div>
+                    <label>Código de Pieza:</label>
+                    <input type="text" name="codigo" required>
+                </div>
+                <div>
+                    <label>Categoría:</label>
+                    <select name="categoria" style="width: 100%; padding: 10px;">
+                        <option value="aretes">Aretes</option>
+                        <option value="collares">Collares</option>
+                        <option value="pulseras">Pulseras</option>
+                        <option value="anillos">Anillos</option>
+                        <option value="reloj">Reloj</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Precio Catálogo ($):</label>
+                    <input type="number" step="0.01" name="precio" required>
+                </div>
+                <div>
+                    <label>Cantidad de Piezas:</label>
+                    <input type="number" name="piezas" required>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button type="submit" class="btn-primaria">GUARDAR</button>
+                <a href="{{ url_for('inventario') }}" class="btn-secundario">REGRESAR</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cobros y Ventas - NICE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>CLIENTES</h1>
+        <h3>ADMINISTRACIÓN DE CLIENTES</h3>
+
+        <table class="tabla-nice">
+            <thead>
+                <tr>
+                    <th>ID DE CLIENTE</th>
+                    <th>NOMBRE</th>
+                    <th>TELEFONO</th>
+                    <th>FECHA NAC.</th>
+                    <th>DIRECCIÓN</th>
+                    <th>NOTAS</th>
+                    <th>ESTATUS</th>
+                    <th>ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in clientes %}
+                <tr>
+                    <td>ID-{{ "%05d"|format(c.id) }}</td>
+                    <td>{{ c.nombre }}</td>
+                    <td>{{ c.telefono }}</td>
+                    <td>{{ c.fecha_nacimiento }}</td>
+                    <td>{{ c.direccion }}</td>
+                    <td>{{ c.notas }}</td>
+                    <td>ACTIVO</td>
+                    <td>
+                        <a href="{{ url_for('detalle_cliente', cliente_id=c.id) }}" class="btn-detalle">VER DETALLE</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="botones-container">
+            <a href="{{ url_for('menu') }}" class="btn-secundario">REGRESAR</a>
+        </div>
+    </div>
+</body>
+</html>
